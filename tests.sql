@@ -5,9 +5,6 @@
 --
 USE employees_db;
 
--- =============================================================
--- TABLA DE RESULTADOS
--- =============================================================
 CREATE OR REPLACE TABLE test_results (
     test_id VARCHAR(20) PRIMARY KEY,
     test_name VARCHAR(200) NOT NULL,
@@ -16,9 +13,6 @@ CREATE OR REPLACE TABLE test_results (
     execution_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- =============================================================
--- PROCEDIMIENTO AUXILIAR
--- =============================================================
 DELIMITER //
 CREATE OR REPLACE PROCEDURE p_log_test(
     IN p_test_id VARCHAR(20),
@@ -30,10 +24,6 @@ BEGIN
     VALUES (p_test_id, SUBSTRING_INDEX(p_message, ':', 1), p_message, p_status);
 END //
 DELIMITER ;
-
--- =============================================================
--- TESTS (RI01 - RI02, RN01 - RN06)
--- =============================================================
 
 DELIMITER //
 CREATE OR REPLACE PROCEDURE p_test_rn01_unique_employee_name()
@@ -307,9 +297,6 @@ BEGIN
 END //
 DELIMITER ;
 
--- =============================================================
--- ORQUESTADOR
--- =============================================================
 DELIMITER //
 CREATE OR REPLACE PROCEDURE p_run_tests()
 BEGIN

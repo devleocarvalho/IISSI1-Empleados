@@ -18,19 +18,7 @@ BEGIN
 	);
 END //
 DELIMITER ;
--- #endregion
 
--- Sin la función, agrupando por localidad (el grupo NULL cuenta a Lola):
--- SELECT d.city, COUNT(*) AS num_employees
--- FROM employees e
--- JOIN departments d ON d.department_id = e.department_id
--- GROUP BY d.city;
-
--- Con la función (f_num_employees(NULL) = 0 para Historia):
--- SELECT *, f_num_employees(d.city) AS num_employees
--- FROM departments d;
-
--- #region f_avg_fee
 DELIMITER //
 CREATE OR REPLACE FUNCTION f_avg_fee() RETURNS DOUBLE
 BEGIN
@@ -50,15 +38,7 @@ BEGIN
 	UPDATE employees SET fee = v_avg_fee;
 END //
 DELIMITER ;
--- #endregion
 
--- CALL p_populate();
--- Como en p_equate_fees, antes se baja la comisión de Jose para no saltar RN06:
--- UPDATE employees SET fee = 0.3 WHERE employee_id = 2;
--- CALL p_equate_fees_with_function();
-
--- #region f_sum_salaries
--- Obtiene la suma de todos los salarios sin usar directamente SUM() en un SELECT
 DELIMITER //
 CREATE OR REPLACE FUNCTION f_sum_salaries() RETURNS DECIMAL(12, 2)
 BEGIN
@@ -82,6 +62,3 @@ BEGIN
 	RETURN v_total;
 END //
 DELIMITER ;
--- #endregion
-
--- SELECT f_sum_salaries();
